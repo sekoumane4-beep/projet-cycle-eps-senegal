@@ -47,6 +47,10 @@ Claude vous demandera les informations manquantes, puis déroulera les 4 étapes
 
 ---
 
+## 📁 Contenu du dépôt
+- `projet-cycle-eps-senegal/` : le plugin (manifeste, skill, README, licence)
+- `dist/projet-cycle-eps-senegal.zip` : le skill prêt à importer dans Claude
+
 ## 🔄 Mises à jour
 Les nouvelles versions sont publiées ici. Pour mettre à jour dans Claude : supprimez l'ancien skill dans **Customize › Skills**, puis importez le nouveau ZIP.
 

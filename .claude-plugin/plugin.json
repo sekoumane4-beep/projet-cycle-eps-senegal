@@ -1,8 +1,0 @@
-{
-  "name": "projet-cycle-eps-senegal",
-  "version": "1.0.0",
-  "description": "Rédige un Projet de Cycle EPS et ses fiches de séance (A4 paysage, PDF + Word) conformes aux I.O. du Sénégal.",
-  "author": { "name": "Sékou Mané (BUWENTEN solutions)" },
-  "license": "CC-BY-4.0",
-  "keywords": ["EPS", "Sénégal", "projet de cycle", "fiches pédagogiques"]
-}

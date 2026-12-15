@@ -1,10 +1,12 @@
 {
   "name": "buwenten-eps",
-  "owner": { "name": "Sékou Mané (BUWENTEN solutions)" },
+  "owner": {
+    "name": "Sékou Mané (BUWENTEN solutions)"
+  },
   "plugins": [
     {
       "name": "projet-cycle-eps-senegal",
-      "source": "./",
+      "source": "./projet-cycle-eps-senegal",
       "description": "Projet de Cycle EPS + fiches de séance conformes aux I.O. du Sénégal (PDF + Word)."
     }
   ]
