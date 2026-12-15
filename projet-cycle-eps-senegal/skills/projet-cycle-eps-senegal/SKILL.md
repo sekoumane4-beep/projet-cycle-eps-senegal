@@ -25,7 +25,7 @@ Ces informations sont **renseignées à chaque fois**. Ne présume jamais un ét
 3. Classe, effectif total, nombre de garçons et de filles
 4. APSA
 5. Nombre de séances et durée (1 h ou 2 h)
-6. Installations et matériel disponibles (quantités)
+6. Infrastructures sportives et matériel disponibles (quantités)
 7. Niveau observé ou caractéristiques particulières (débutants, effectif pléthorique, élèves dispensés ou à antécédents, horaire chaud…)
 8. Pour l'athlétisme, la natation et la PPG, les barèmes nationaux 2014 sont intégrés (voir « Barèmes ») : ne les redemande pas, sauf si le professeur veut un barème d'établissement adapté
 9. Logo de l'établissement (facultatif, PNG ou JPG) : il s'affiche sur la page de garde et dans l'en-tête de chaque page. Demande-le pour chaque nouvel établissement.
@@ -647,20 +647,19 @@ La légende est générée automatiquement sous chaque tableau. Utilise des coul
 - Si une séance déborde quand même, raccourcis les textes ou retire un schéma, puis régénère. Si elle déborde encore, la suite passe sur la page suivante avec l'en-tête du tableau répété, et la séance suivante commence toujours sur une nouvelle page.
 
 ### Exécution et vérification
-1. Installe les dépendances si besoin : `pip install --break-system-packages weasyprint python-docx matplotlib`.
+1. Le script utilise les bibliothèques Python weasyprint, python-docx et matplotlib. Si l'une d'elles manque dans ton espace de travail, ajoute-la.
 2. Écris le script ci-dessous dans `generer_cycle.py` et le JSON dans `donnees.json`.
-3. Lance `python3 generer_cycle.py donnees.json sortie`. Le script produit `Projet_Cycle_<APSA>_<classe>.pdf` et `.docx`.
-4. **Vérifie** : convertis quelques pages en images (`pdftoppm -r 60 -png fichier.pdf p`) et regarde la première page du cycle et chaque fiche. Contrôle que chaque séance commence en haut de page, que le pied de page porte le bon numéro, que les schémas sont lisibles, que le filigrane est présent et que la somme des durées est juste. Corrige et régénère si besoin.
+3. Exécute le script avec deux arguments : le fichier JSON, puis le dossier de sortie. Le script produit `Projet_Cycle_<APSA>_<classe>.pdf` et `.docx`.
+4. **Vérifie** : convertis quelques pages du PDF en images basse résolution et regarde la première page du cycle et chaque fiche. Contrôle que chaque séance commence en haut de page, que le pied de page porte le bon numéro, que les schémas sont lisibles, que le filigrane est présent et que la somme des durées est juste. Corrige et régénère si besoin.
 5. Envoie le PDF et le Word au professeur, avec une ligne de contexte.
 
 ### Script `generer_cycle.py`
 
 ```python
-#!/usr/bin/env python3
 """Générateur Projet de Cycle + Fiches pédagogiques EPS (modèle Sénégal).
-Usage : python3 generer_cycle.py donnees.json dossier_sortie
+Arguments : fichier JSON des données, dossier de sortie.
 Produit : <nom>.pdf (A4 paysage, 1 séance = nouvelle page) et <nom>.docx (modifiable).
-Dépendances : pip install --break-system-packages weasyprint python-docx matplotlib
+Bibliothèques : weasyprint, python-docx, matplotlib.
 """
 import json, sys, os, re, html, math
 import matplotlib
@@ -886,7 +885,7 @@ def html_document(D, imgdir):
     h.append(f'''<div class="garde"><div class="drapeau"><span class="v"></span><span class="j"></span><span class="r"></span></div>
 <div class="haut"><div><b>RÉPUBLIQUE DU SÉNÉGAL</b><br><i>Un Peuple – Un But – Une Foi</i><br>Ministère de l'Éducation Nationale</div>
 <div style="text-align:right">IA : <b>{fmt(E['ia'])}</b><br>IEF : <b>{fmt(E['ief'])}</b><br><b>{fmt(E['etablissement'])}</b></div></div>
-<div class="centre">{(f'<img src="{E["logo"]}" style="height:36mm;margin-bottom:6px">' if E.get("logo") else '<div class="etoile">★</div>')}<div class="t1">PROJET PÉDAGOGIQUE DE CYCLE &amp; FICHES DE SÉANCE</div>
+<div class="centre">{(f'<img src="{E["logo"]}" style="height:36mm;margin-bottom:6px">' if E.get("logo") else '<div class="etoile">★</div>')}<div class="t1">PROJET PÉDAGOGIQUE DE CYCLE ET FICHES DE SÉANCE</div>
 <div class="t2">{fmt(apsa).upper()}</div><div class="t3">Classe de <b>{fmt(E['classe'])}</b> · {fmt(E['effectif'])} élèves ({fmt(E['garcons'])} G / {fmt(E['filles'])} F) · {fmt(E['nb_seances'])} séances × {fmt(E['duree'])}</div>
 <div class="oc"><b>Objectif du cycle :</b> {fmt(P['objectif_cycle'])}</div></div>
 <div class="bas"><span>Professeur : <b>{fmt(E['professeur'])}</b></span><span>Année scolaire : <b>{fmt(E.get('annee_scolaire',''))}</b></span><span>Contenu : projet de cycle · {n} fiches de séance{' · annexes' if D.get('annexes') else ''}</span></div></div>''')
@@ -1020,7 +1019,7 @@ def construire_docx(D, imgdir, chemin):
               f'xmlns:o="urn:schemas-microsoft-com:office:office"><w:pict><v:shape id="wm{id(sec)}" type="#_x0000_t136" '
               f'style="position:absolute;margin-left:0;margin-top:0;width:620pt;height:90pt;rotation:336;z-index:-251654144;'
               f'mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin" '
-              f'fillcolor="#0f1b2d" stroked="f"><v:fill opacity="5%"/><v:textpath style="font-family:&quot;Arial&quot;;font-size:1pt;font-weight:bold" '
+              f'fillcolor="#0f1b2d" stroked="f"><v:fill opacity="5%"/><v:textpath style="font-family:Arial;font-size:1pt;font-weight:bold" '
               f'string="{html.escape(nom_filigrane(E["professeur"]))}"/></v:shape></w:pict></w:r>')
         hp._p.append(parse_xml(wm))
 
